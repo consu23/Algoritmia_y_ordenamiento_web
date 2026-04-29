@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Algoritmia & Ordenamiento</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #1a1a2e;
+      --ink-light: #2d2d4e;
+      --accent: #e63946;
+      --accent2: #2563eb;
+      --accent3: #059669;
+      --cream: #fafaf7;
+      --warm: #f5f0e8;
+      --border: #e2ddd5;
+      --muted: #6b7280;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .font-display { font-family: 'Playfair Display', serif; }
+    .font-mono { font-family: 'DM Mono', monospace; }
+
+    /* Hero */
+    .hero-bg {
+      background: var(--ink);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(255,255,255,0.04) 39px, rgba(255,255,255,0.04) 40px),
+        repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(255,255,255,0.04) 39px, rgba(255,255,255,0.04) 40px);
+      pointer-events: none;
+    }
+    .hero-accent {
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(230,57,70,0.2) 0%, transparent 70%);
+    }
+    .hero-accent2 {
+      position: absolute;
+      bottom: -60px; left: -60px;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(37,99,235,0.15) 0%, transparent 70%);
+    }
+
+    /* Fade in animation */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation: fadeUp 0.7s ease forwards; }
+    .delay-1 { animation-delay: 0.1s; opacity: 0; }
+    .delay-2 { animation-delay: 0.25s; opacity: 0; }
+    .delay-3 { animation-delay: 0.4s; opacity: 0; }
+    .delay-4 { animation-delay: 0.55s; opacity: 0; }
+
+    /* Section rule */
+    .section-rule {
+      border: none;
+      border-top: 2px solid var(--border);
+      margin: 0;
+    }
+
+    /* Cards */
+    .card {
+      background: white;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .card:hover {
+      box-shadow: 0 8px 32px rgba(26,26,46,0.10);
+      transform: translateY(-2px);
+    }
+
+    /* Pill tags */
+    .pill {
+      display: inline-block;
+      padding: 2px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .pill-red { background: #fde8e8; color: var(--accent); }
+    .pill-blue { background: #dbeafe; color: var(--accent2); }
+    .pill-green { background: #d1fae5; color: var(--accent3); }
+
+    /* Complexity table */
+    .cmp-table th {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      padding: 8px 16px;
+      text-align: left;
+      border-bottom: 2px solid var(--border);
+    }
+    .cmp-table td {
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.875rem;
+    }
+    .cmp-table tr:last-child td { border-bottom: none; }
+
+    /* Nav */
+    nav a {
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: white; }
+
+    /* Bubble Sort Visualizer */
+    #bs-bars { display: flex; align-items: flex-end; gap: 6px; height: 160px; }
+    .bs-bar {
+      flex: 1;
+      border-radius: 4px 4px 0 0;
+      transition: height 0.25s ease, background 0.25s ease;
+      position: relative;
+    }
+    .bs-bar-label {
+      position: absolute;
+      bottom: -22px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.7rem;
+      font-family: 'DM Mono', monospace;
+      color: var(--muted);
+    }
+    #bs-log {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--muted);
+      min-height: 48px;
+      transition: all 0.2s;
+    }
+
+    /* Step counter */
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: white;
+      font-size: 0.8rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Quote block */
+    .insight-block {
+      border-left: 4px solid var(--accent);
+      background: #fff8f8;
+      padding: 1rem 1.25rem;
+      border-radius: 0 8px 8px 0;
+    }
+
+    /* Scroll progress */
+    #progress-bar {
+      position: fixed;
+      top: 0; left: 0;
+      height: 3px;
+      background: var(--accent);
+      z-index: 1000;
+      width: 0%;
+      transition: width 0.1s;
+    }
+
+    /* Sticky nav */
+    #sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(26,26,46,0.97);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+  </style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<!-- HERO -->
+<section class="hero-bg py-20 px-6">
+  <div class="hero-accent"></div>
+  <div class="hero-accent2"></div>
+  <div class="max-w-4xl mx-auto relative z-10">
+    <p class="pill pill-red fade-up delay-1 mb-4">Ciencias de la Computación · Nivel Introductorio</p>
+    <h1 class="font-display text-5xl md:text-7xl font-black text-white leading-tight fade-up delay-2 mt-2">
+      Algoritmia<br/><span style="color:#e63946;">& Ordenamiento</span>
+    </h1>
+    <p class="text-white/60 text-lg md:text-xl mt-6 max-w-2xl leading-relaxed fade-up delay-3">
+      Entiende cómo los computadores reorganizan datos, compara estrategias y visualiza el proceso paso a paso.
+    </p>
+    <div class="flex flex-wrap gap-4 mt-10 fade-up delay-4">
+      <a href="#que-es" class="px-5 py-2.5 bg-white text-[var(--ink)] rounded-full font-semibold text-sm hover:bg-red-50 transition-colors">Empezar →</a>
+      <a href="#visualizador" class="px-5 py-2.5 border border-white/30 text-white rounded-full font-semibold text-sm hover:border-white transition-colors">Ver Bubble Sort</a>
+    </div>
+  </div>
+</section>
+
+<!-- STICKY NAV -->
+<nav id="sticky-nav">
+  <div class="max-w-4xl mx-auto px-6 py-3 flex gap-6 overflow-x-auto">
+    <a href="#que-es">¿Qué es?</a>
+    <a href="#fundamento">Fundamento</a>
+    <a href="#sort-vs-sorted">sort() vs sorted()</a>
+    <a href="#algoritmos">Algoritmos</a>
+    <a href="#visualizador">Visualizador</a>
+    <a href="#conceptos">Conceptos</a>
+    <a href="#conclusion">Conclusión</a>
+  </div>
+</nav>
+
+<main class="max-w-4xl mx-auto px-6 py-16 space-y-20">
+
+  <!-- QUÉ ES EL ORDENAMIENTO -->
+  <section id="que-es">
+    <div class="flex items-center gap-3 mb-6">
+      <span class="text-2xl">🔹</span>
+      <h2 class="font-display text-3xl md:text-4xl font-bold">¿Qué es el ordenamiento?</h2>
+    </div>
+    <p class="text-lg text-gray-600 leading-relaxed mb-8 max-w-2xl">
+      El ordenamiento es el proceso de <strong class="text-[var(--ink)]">reorganizar una colección de elementos</strong> según un criterio definido —normalmente numérico o lexicográfico.
+    </p>
+    <div class="grid md:grid-cols-3 gap-4">
+      <div class="card">
+        <div class="text-2xl mb-3">🔍</div>
+        <h3 class="font-semibold text-base mb-1">Reduce complejidad</h3>
+        <p class="text-sm text-gray-500">Facilita otros algoritmos como la búsqueda binaria.</p>
+      </div>
+      <div class="card">
+        <div class="text-2xl mb-3">🗂️</div>
+        <h3 class="font-semibold text-base mb-1">Estructura datos</h3>
+        <p class="text-sm text-gray-500">Permite organizar información de forma eficiente.</p>
+      </div>
+      <div class="card">
+        <div class="text-2xl mb-3">⚡</div>
+        <h3 class="font-semibold text-base mb-1">Base de optimización</h3>
+        <p class="text-sm text-gray-500">Fundamento para sistemas reales de alto rendimiento.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-rule" />
+
+  <!-- FUNDAMENTO -->
+  <section id="fundamento">
+    <div class="flex items-center gap-3 mb-6">
+      <span class="text-2xl">⚙️</span>
+      <h2 class="font-display text-3xl md:text-4xl font-bold">Fundamento: lógica de comparación</h2>
+    </div>
+    <p class="text-gray-600 mb-8 text-lg">Todo algoritmo de ordenamiento se basa en <strong>tres pilares fundamentales</strong>:</p>
+    <div class="space-y-4">
+
+      <div class="flex gap-4 items-start">
+        <span class="step-badge">1</span>
+        <div class="card flex-1">
+          <h3 class="font-display text-xl font-bold mb-2">Comparación</h3>
+          <p class="text-gray-600 text-sm leading-relaxed mb-3">Evaluar dos elementos para determinar su orden relativo.</p>
+          <div class="flex gap-2 flex-wrap">
+            <span class="pill pill-red">menor que</span>
+            <span class="pill pill-blue">mayor que</span>
+            <span class="pill pill-green">igual</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex gap-4 items-start">
+        <span class="step-badge">2</span>
+        <div class="card flex-1">
+          <h3 class="font-display text-xl font-bold mb-2">Intercambio o reubicación</h3>
+          <p class="text-gray-600 text-sm leading-relaxed">Cuando dos elementos no están en el orden correcto, se <strong>intercambian posiciones</strong> o se <strong>reinsertan</strong> en otra posición del arreglo.</p>
+        </div>
+      </div>
+
+      <div class="flex gap-4 items-start">
+        <span class="step-badge">3</span>
+        <div class="card flex-1">
+          <h3 class="font-display text-xl font-bold mb-2">Estrategia de recorrido</h3>
+          <p class="text-gray-600 text-sm leading-relaxed mb-3">Define cómo se visitan los elementos del arreglo.</p>
+          <div class="grid grid-cols-3 gap-2 text-xs">
+            <div class="bg-gray-50 rounded p-2 text-center font-mono">Secuencial<br/><span class="text-gray-400">Bubble Sort</span></div>
+            <div class="bg-gray-50 rounded p-2 text-center font-mono">Divide y vencerás<br/><span class="text-gray-400">Merge Sort</span></div>
+            <div class="bg-gray-50 rounded p-2 text-center font-mono">Pivote<br/><span class="text-gray-400">QuickSort</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <hr class="section-rule" />
+
+  <!-- SORT VS SORTED -->
+  <section id="sort-vs-sorted">
+    <div class="flex items-center gap-3 mb-6">
+      <span class="text-2xl">⚖️</span>
+      <h2 class="font-display text-3xl md:text-4xl font-bold">Comparación: .sort() vs sorted()</h2>
+    </div>
+    <p class="text-gray-600 mb-8 text-lg">Aunque pertenecen a lenguajes distintos, reflejan dos enfoques importantes en programación.</p>
+    <div class="grid md:grid-cols-2 gap-6">
+
+      <div class="card border-l-4" style="border-left-color: var(--accent2)">
+        <div class="flex items-center gap-2 mb-4">
+          <span class="w-3 h-3 rounded-full bg-blue-500 inline-block"></span>
+          <h3 class="font-display text-xl font-bold">.sort()</h3>
+          <span class="pill pill-blue ml-auto">In-place</span>
+        </div>
+        <ul class="space-y-2 text-sm text-gray-600">
+          <li class="flex gap-2"><span class="text-blue-500 mt-0.5">▸</span> Ordena la estructura en el mismo lugar</li>
+          <li class="flex gap-2"><span class="text-blue-500 mt-0.5">▸</span> No crea una copia de los datos</li>
+          <li class="flex gap-2"><span class="text-blue-500 mt-0.5">▸</span> Impacto directo sobre los datos originales</li>
+          <li class="flex gap-2"><span class="text-blue-500 mt-0.5">▸</span> Generalmente más eficiente en memoria</li>
+        </ul>
+        <div class="mt-4 p-3 bg-blue-50 rounded-lg">
+          <p class="text-xs font-semibold text-blue-700 mb-1">Paradigma</p>
+          <p class="text-xs text-blue-600 font-mono">Imperativo · Mutable</p>
+        </div>
+      </div>
+
+      <div class="card border-l-4" style="border-left-color: var(--accent3)">
+        <div class="flex items-center gap-2 mb-4">
+          <span class="w-3 h-3 rounded-full bg-green-500 inline-block"></span>
+          <h3 class="font-display text-xl font-bold">sorted()</h3>
+          <span class="pill pill-green ml-auto">Nueva copia</span>
+        </div>
+        <ul class="space-y-2 text-sm text-gray-600">
+          <li class="flex gap-2"><span class="text-green-600 mt-0.5">▸</span> Genera una nueva estructura ordenada</li>
+          <li class="flex gap-2"><span class="text-green-600 mt-0.5">▸</span> No modifica el original</li>
+          <li class="flex gap-2"><span class="text-green-600 mt-0.5">▸</span> Sigue el principio de inmutabilidad</li>
+          <li class="flex gap-2"><span class="text-green-600 mt-0.5">▸</span> Más seguro donde los datos deben preservarse</li>
+        </ul>
+        <div class="mt-4 p-3 bg-green-50 rounded-lg">
+          <p class="text-xs font-semibold text-green-700 mb-1">Paradigma</p>
+          <p class="text-xs text-green-600 font-mono">Funcional · Inmutable</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="insight-block mt-6">
+      <p class="text-sm text-gray-700 leading-relaxed">
+        <strong class="text-red-600">Diferencia conceptual clave:</strong> esto conecta directamente con paradigmas de programación — <em>imperativo vs funcional</em> — y con la decisión de controlar el estado o preservarlo.
+      </p>
+    </div>
+  </section>
+
+  <hr class="section-rule" />
+
+  <!-- ALGORITMOS -->
+  <section id="algoritmos">
+    <div class="flex items-center gap-3 mb-6">
+      <span class="text-2xl">🔄</span>
+      <h2 class="font-display text-3xl md:text-4xl font-bold">Algoritmos de ordenamiento</h2>
+    </div>
+
+    <div class="space-y-6">
+
+      <!-- Bubble Sort -->
+      <div class="card" style="border-top: 4px solid #f59e0b;">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="text-xl">🟡</span>
+          <h3 class="font-display text-2xl font-bold">Bubble Sort</h3>
+          <span class="pill" style="background:#fef3c7;color:#92400e;">Simple</span>
+        </div>
+        <p class="text-gray-600 text-sm mb-5 leading-relaxed">
+          Comparar elementos adyacentes repetidamente e intercambiarlos si están en el orden incorrecto. En cada iteración, el elemento más grande <em>"flota"</em> hacia el final.
+        </p>
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">Características</p>
+            <ul class="space-y-1 text-sm text-gray-600">
+              <li>✅ Muy simple de entender e implementar</li>
+              <li>✅ Estable (preserva orden de iguales)</li>
+              <li>❌ Ineficiente para grandes volúmenes</li>
+              <li>⚡ Adaptativo con optimización</li>
+            </ul>
+          </div>
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">Complejidad temporal</p>
+            <table class="cmp-table w-full text-sm">
+              <thead><tr><th>Caso</th><th>Complejidad</th></tr></thead>
+              <tbody>
+                <tr><td>Mejor</td><td class="text-green-600">O(n)</td></tr>
+                <tr><td>Promedio</td><td class="text-yellow-600">O(n²)</td></tr>
+                <tr><td>Peor</td><td class="text-red-600">O(n²)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Merge Sort -->
+      <div class="card" style="border-top: 4px solid #3b82f6;">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="text-xl">🔵</span>
+          <h3 class="font-display text-2xl font-bold">Merge Sort</h3>
+          <span class="pill pill-blue">Avanzado</span>
+        </div>
+        <p class="text-gray-600 text-sm mb-5 leading-relaxed">
+          Aplica la estrategia de <strong>divide y vencerás</strong>: divide el arreglo en mitades, ordena cada mitad y las fusiona ordenadamente. No depende del orden inicial.
+        </p>
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">Características</p>
+            <ul class="space-y-1 text-sm text-gray-600">
+              <li>✅ Muy eficiente y consistente</li>
+              <li>✅ Estable</li>
+              <li>✅ Ideal para producción</li>
+              <li>❌ Requiere memoria adicional</li>
+            </ul>
+          </div>
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">Complejidad temporal</p>
+            <table class="cmp-table w-full text-sm">
+              <thead><tr><th>Caso</th><th>Complejidad</th></tr></thead>
+              <tbody>
+                <tr><td>Mejor</td><td class="text-green-600">O(n log n)</td></tr>
+                <tr><td>Promedio</td><td class="text-green-600">O(n log n)</td></tr>
+                <tr><td>Peor</td><td class="text-green-600">O(n log n)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Comparison table -->
+    <div class="mt-8">
+      <p class="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-3">📊 Comparativa rápida</p>
+      <div class="overflow-x-auto rounded-xl border border-gray-200">
+        <table class="cmp-table w-full bg-white">
+          <thead class="bg-gray-50">
+            <tr>
+              <th>Característica</th>
+              <th>Bubble Sort</th>
+              <th>Merge Sort</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Complejidad</td><td class="text-red-500">Alta O(n²)</td><td class="text-green-600">Baja O(n log n)</td></tr>
+            <tr><td>Facilidad</td><td>Muy alta</td><td>Media</td></tr>
+            <tr><td>Estabilidad</td><td>Sí</td><td>Sí</td></tr>
+            <tr><td>Memoria</td><td>In-place</td><td>Memoria extra</td></tr>
+            <tr><td>Uso real</td><td>Educativo</td><td>Producción</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-rule" />
+
+  <!-- VISUALIZADOR BUBBLE SORT -->
+  <section id="visualizador">
+    <div class="flex items-center gap-3 mb-2">
+      <span class="text-2xl">🎮</span>
+      <h2 class="font-display text-3xl md:text-4xl font-bold">Visualizador: Bubble Sort</h2>
+    </div>
+    <p class="text-gray-500 text-sm mb-8">Observa cómo los elementos "burbujean" hacia su posición correcta, paso a paso.</p>
+
+    <div class="card" style="background: #fafaf7;">
+      <!-- Bar chart -->
+      <div class="mb-8 px-2">
+        <div id="bs-bars" class="mb-8"></div>
+      </div>
+
+      <!-- Log -->
+      <div class="bg-white border border-gray-200 rounded-xl p-4 mb-5" style="min-height:60px;">
+        <p class="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1">Estado</p>
+        <p id="bs-log">Presiona <strong>Iniciar</strong> para comenzar la simulación.</p>
+      </div>
+
+      <!-- Stats -->
+      <div class="grid grid-cols-3 gap-3 mb-5">
+        <div class="bg-white rounded-xl border border-gray-200 p-3 text-center">
+          <p class="text-xs text-gray-400 mb-1">Comparaciones</p>
+          <p id="bs-comps" class="font-display text-2xl font-bold">0</p>
+        </div>
+        <div class="bg-white rounded-xl border border-gray-200 p-3 text-center">
+          <p class="text-xs text-gray-400 mb-1">Intercambios</p>
+          <p id="bs-swaps" class="font-display text-2xl font-bold">0</p>
+        </div>
+        <div class="bg-white rounded-xl border border-gray-200 p-3 text-center">
+          <p class="text-xs text-gray-400 mb-1">Pasada</p>
+          <p id="bs-pass" class="font-display text-2xl font-bold">0</p>
+        </div>
+      </div>
+
+      <!-- Leyenda -->
+      <div class="flex flex-wrap gap-4 text-xs mb-5">
+        <span class="flex items-center gap-1.5"><span class="inline-block w-3 h-3 rounded" style="background:#94a3b8"></span>Sin ordenar</span>
+        <span class="flex items-center gap-1.5"><span class="inline-block w-3 h-3 rounded" style="background:#f59e0b"></span>Comparando</span>
+        <span class="flex items-center gap-1.5"><span class="inline-block w-3 h-3 rounded" style="background:#e63946"></span>Intercambiando</span>
+        <span class="flex items-center gap-1.5"><span class="inline-block w-3 h-3 rounded" style="background:#059669"></span>En posición</span>
+      </div>
+
+      <!-- Controles -->
+      <div class="flex flex-wrap gap-3">
+        <button id="bs-start" onclick="bsStart()" class="px-5 py-2.5 rounded-full text-sm font-semibold text-white transition-all" style="background:var(--ink)">▶ Iniciar</button>
+        <button id="bs-step" onclick="bsStep()" class="px-5 py-2.5 rounded-full text-sm font-semibold border border-gray-300 hover:bg-gray-100 transition-all" disabled>⏭ Paso a paso</button>
+        <button onclick="bsReset()" class="px-5 py-2.5 rounded-full text-sm font-semibold border border-gray-300 hover:bg-gray-100 transition-all">↺ Reiniciar</button>
+        <button onclick="bsNewArray()" class="px-5 py-2.5 rounded-full text-sm font-semibold border border-gray-300 hover:bg-gray-100 transition-all">🎲 Nuevo arreglo</button>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-rule" />
+
+  <!-- CONCEPTOS -->
+  <section id="conceptos">
+    <div class="flex items-center gap-3 mb-6">
+      <span class="text-2xl">🧩</span>
+      <h2 class="font-display text-3xl md:text-4xl font-bold">Conceptos clave</h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-4">
+      <div class="card">
+        <h3 class="font-display text-lg font-bold mb-2">🔹 Estabilidad</h3>
+        <p class="text-sm text-gray-600 leading-relaxed">Un algoritmo es <strong>estable</strong> si mantiene el orden relativo de elementos iguales.</p>
+        <div class="mt-3 bg-gray-50 rounded-lg p-3 font-mono text-xs text-gray-500">
+          Entrada: (A,1) (B,1)<br/>
+          Salida estable: (A,1) (B,1) ✅
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="font-display text-lg font-bold mb-2">⏱ Complejidad temporal</h3>
+        <p class="text-sm text-gray-600 leading-relaxed">Mide cuánto tiempo tarda el algoritmo según el tamaño de entrada (n).</p>
+        <div class="mt-3 space-y-1">
+          <div class="flex justify-between text-xs"><span class="text-red-500 font-mono">O(n²)</span><span class="text-gray-400">lento — Bubble Sort</span></div>
+          <div class="flex justify-between text-xs"><span class="text-green-600 font-mono">O(n log n)</span><span class="text-gray-400">eficiente — Merge Sort</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="font-display text-lg font-bold mb-2">💾 Complejidad espacial</h3>
+        <p class="text-sm text-gray-600 leading-relaxed">Cantidad de memoria adicional requerida por el algoritmo.</p>
+        <div class="mt-3 space-y-1 text-xs">
+          <div class="flex gap-2"><span class="pill pill-green text-xs">In-place</span><span class="text-gray-500">poca memoria adicional</span></div>
+          <div class="flex gap-2 mt-1"><span class="pill pill-red text-xs">No in-place</span><span class="text-gray-500">estructuras auxiliares</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="font-display text-lg font-bold mb-2">🔀 Adaptabilidad</h3>
+        <p class="text-sm text-gray-600 leading-relaxed">Capacidad de aprovechar datos parcialmente ordenados para reducir operaciones.</p>
+        <div class="mt-3 text-xs space-y-1">
+          <div class="flex gap-2"><span>✅</span><span class="text-gray-600">Bubble Sort optimizado — adaptativo</span></div>
+          <div class="flex gap-2"><span>❌</span><span class="text-gray-600">Merge Sort — no adaptativo</span></div>
+        </div>
+      </div>
+
+      <div class="card md:col-span-2">
+        <h3 class="font-display text-lg font-bold mb-3">📐 Comparación vs No comparación</h3>
+        <div class="grid grid-cols-2 gap-4 text-sm">
+          <div>
+            <p class="text-xs font-semibold text-gray-400 uppercase mb-2">Basados en comparación</p>
+            <ul class="space-y-1 text-gray-600">
+              <li>▸ Bubble Sort</li>
+              <li>▸ Merge Sort</li>
+              <li>▸ QuickSort</li>
+            </ul>
+          </div>
+          <div>
+            <p class="text-xs font-semibold text-gray-400 uppercase mb-2">No basados en comparación</p>
+            <ul class="space-y-1 text-gray-600">
+              <li>▸ Counting Sort</li>
+              <li>▸ Radix Sort</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-rule" />
+
+  <!-- CONCLUSIÓN -->
+  <section id="conclusion">
+    <div class="flex items-center gap-3 mb-6">
+      <span class="text-2xl">📌</span>
+      <h2 class="font-display text-3xl md:text-4xl font-bold">Conclusión</h2>
+    </div>
+
+    <div class="insight-block mb-6">
+      <p class="text-sm text-gray-700 leading-relaxed">
+        <strong class="text-red-600">¿Por qué estudiar algoritmos simples si no se usan en producción?</strong><br/>
+        Son fundamentales para entender estructuras, analizar complejidad y aprender a optimizar. El camino hacia Merge Sort pasa por Bubble Sort.
+      </p>
+    </div>
+
+    <div class="space-y-3">
+      <div class="flex gap-3 items-start p-4 bg-white border border-gray-200 rounded-xl">
+        <span class="text-lg">✅</span>
+        <p class="text-sm text-gray-700">El ordenamiento se basa en <strong>comparación, intercambio y estrategia de recorrido</strong>.</p>
+      </div>
+      <div class="flex gap-3 items-start p-4 bg-white border border-gray-200 rounded-xl">
+        <span class="text-lg">✅</span>
+        <p class="text-sm text-gray-700"><strong>.sort()</strong> y <strong>sorted()</strong> reflejan diferencias profundas en el manejo de datos: mutabilidad vs inmutabilidad.</p>
+      </div>
+      <div class="flex gap-3 items-start p-4 bg-white border border-gray-200 rounded-xl">
+        <span class="text-lg">✅</span>
+        <p class="text-sm text-gray-700"><strong>Bubble Sort</strong> es útil para aprendizaje pero ineficiente para datos reales.</p>
+      </div>
+      <div class="flex gap-3 items-start p-4 bg-white border border-gray-200 rounded-xl">
+        <span class="text-lg">✅</span>
+        <p class="text-sm text-gray-700"><strong>Merge Sort</strong> es eficiente, consistente y listo para producción.</p>
+      </div>
+      <div class="flex gap-3 items-start p-4 bg-white border border-gray-200 rounded-xl">
+        <span class="text-lg">✅</span>
+        <p class="text-sm text-gray-700">El estudio del ordenamiento es clave para entender <strong>eficiencia algorítmica</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="hero-bg mt-20 py-10 px-6 text-center relative overflow-hidden">
+  <div class="hero-accent" style="opacity:0.5;"></div>
+  <p class="font-display text-white/80 text-lg relative z-10">Algoritmia & Ordenamiento</p>
+  <p class="text-white/40 text-sm mt-1 relative z-10">Material educativo introductorio · Ciencias de la Computación</p>
+</footer>
+
+<script>
+  // ─── Scroll progress ───────────────────────────────────────────
+  window.addEventListener('scroll', () => {
+    const doc = document.documentElement;
+    const scroll = doc.scrollTop || document.body.scrollTop;
+    const height = doc.scrollHeight - doc.clientHeight;
+    document.getElementById('progress-bar').style.width = (scroll / height * 100) + '%';
+  });
+
+  // ─── Bubble Sort Visualizer ────────────────────────────────────
+  const BAR_COLORS = {
+    default:   '#94a3b8',
+    comparing: '#f59e0b',
+    swapping:  '#e63946',
+    sorted:    '#059669',
+  };
+
+  let bsArr = [];
+  let bsSteps = [];
+  let bsStepIdx = 0;
+  let bsAutoTimer = null;
+  let bsRunning = false;
+
+  function randArr() {
+    const len = 10;
+    return Array.from({ length: len }, () => Math.floor(Math.random() * 85) + 15);
+  }
+
+  function buildSteps(arr) {
+    const a = [...arr];
+    const steps = [];
+    const n = a.length;
+    let pass = 0;
+    for (let i = 0; i < n - 1; i++) {
+      pass++;
+      let swapped = false;
+      for (let j = 0; j < n - i - 1; j++) {
+        steps.push({ type: 'compare', j, i, arr: [...a], pass });
+        if (a[j] > a[j + 1]) {
+          [a[j], a[j + 1]] = [a[j + 1], a[j]];
+          swapped = true;
+          steps.push({ type: 'swap', j, i, arr: [...a], pass });
+        }
+      }
+      steps.push({ type: 'sorted_one', sortedIdx: n - i - 1, arr: [...a], pass });
+      if (!swapped) {
+        steps.push({ type: 'all_sorted', arr: [...a], pass });
+        break;
+      }
+    }
+    steps.push({ type: 'done', arr: [...a], pass });
+    return steps;
+  }
+
+  function renderBars(arr, highlights = {}) {
+    const container = document.getElementById('bs-bars');
+    container.innerHTML = '';
+    const max = Math.max(...arr);
+    arr.forEach((val, idx) => {
+      const wrap = document.createElement('div');
+      wrap.style.cssText = 'flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;';
+
+      const bar = document.createElement('div');
+      bar.className = 'bs-bar';
+      const pct = Math.round((val / max) * 100);
+      bar.style.height = pct + '%';
+      bar.style.minHeight = '8px';
+      bar.style.background = highlights[idx] || BAR_COLORS.default;
+      bar.style.width = '100%';
+
+      const lbl = document.createElement('div');
+      lbl.className = 'bs-bar-label';
+      lbl.textContent = val;
+
+      wrap.appendChild(bar);
+      wrap.appendChild(lbl);
+      container.appendChild(wrap);
+    });
+  }
+
+  let bsComps = 0, bsSwaps = 0;
+
+  function applyStep(step) {
+    const highlights = {};
+    let msg = '';
+
+    if (step.type === 'compare') {
+      highlights[step.j] = BAR_COLORS.comparing;
+      highlights[step.j + 1] = BAR_COLORS.comparing;
+      bsComps++;
+      document.getElementById('bs-comps').textContent = bsComps;
+      document.getElementById('bs-pass').textContent = step.pass;
+      msg = `Pasada ${step.pass}: comparando posición ${step.j} (${step.arr[step.j]}) y ${step.j + 1} (${step.arr[step.j + 1]})`;
+    } else if (step.type === 'swap') {
+      highlights[step.j] = BAR_COLORS.swapping;
+      highlights[step.j + 1] = BAR_COLORS.swapping;
+      bsSwaps++;
+      document.getElementById('bs-swaps').textContent = bsSwaps;
+      const a = step.arr;
+      msg = `↔ Intercambio: ${a[step.j + 1]} y ${a[step.j]} cambian de lugar.`;
+    } else if (step.type === 'sorted_one') {
+      for (let k = step.sortedIdx; k < step.arr.length; k++) highlights[k] = BAR_COLORS.sorted;
+      msg = `✅ Elemento ${step.arr[step.sortedIdx]} llegó a su posición final.`;
+    } else if (step.type === 'all_sorted' || step.type === 'done') {
+      step.arr.forEach((_, k) => highlights[k] = BAR_COLORS.sorted);
+      msg = `🎉 ¡Arreglo ordenado! Comparaciones: ${bsComps}, Intercambios: ${bsSwaps}.`;
+      bsRunning = false;
+      document.getElementById('bs-start').disabled = true;
+      document.getElementById('bs-step').disabled = true;
+    }
+
+    renderBars(step.arr, highlights);
+    document.getElementById('bs-log').textContent = msg;
+  }
+
+  function bsInit() {
+    bsArr = randArr();
+    bsSteps = buildSteps(bsArr);
+    bsStepIdx = 0;
+    bsComps = 0; bsSwaps = 0;
+    document.getElementById('bs-comps').textContent = '0';
+    document.getElementById('bs-swaps').textContent = '0';
+    document.getElementById('bs-pass').textContent = '0';
+    document.getElementById('bs-log').textContent = 'Presiona Iniciar para comenzar la simulación.';
+    document.getElementById('bs-start').disabled = false;
+    document.getElementById('bs-step').disabled = true;
+    renderBars(bsArr);
+  }
+
+  function bsStep() {
+    if (bsStepIdx < bsSteps.length) {
+      applyStep(bsSteps[bsStepIdx]);
+      bsStepIdx++;
+    }
+    if (bsStepIdx >= bsSteps.length) {
+      document.getElementById('bs-step').disabled = true;
+      document.getElementById('bs-start').disabled = true;
+    }
+  }
+
+  function bsStart() {
+    if (bsRunning) return;
+    bsRunning = true;
+    document.getElementById('bs-start').disabled = true;
+    document.getElementById('bs-step').disabled = false;
+    function runNext() {
+      if (bsStepIdx < bsSteps.length && bsRunning) {
+        bsStep();
+        bsAutoTimer = setTimeout(runNext, 380);
+      }
+    }
+    runNext();
+  }
+
+  function bsReset() {
+    clearTimeout(bsAutoTimer);
+    bsRunning = false;
+    bsStepIdx = 0;
+    bsComps = 0; bsSwaps = 0;
+    document.getElementById('bs-comps').textContent = '0';
+    document.getElementById('bs-swaps').textContent = '0';
+    document.getElementById('bs-pass').textContent = '0';
+    document.getElementById('bs-log').textContent = 'Presiona Iniciar para comenzar la simulación.';
+    document.getElementById('bs-start').disabled = false;
+    document.getElementById('bs-step').disabled = true;
+    bsSteps = buildSteps(bsArr);
+    renderBars(bsArr);
+  }
+
+  function bsNewArray() {
+    clearTimeout(bsAutoTimer);
+    bsRunning = false;
+    bsInit();
+  }
+
+  // Init on load
+  bsInit();
+</script>
+</body>
+</html>

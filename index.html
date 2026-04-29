@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>El Universo Musical</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --c-rock: #ef4444;
+      --c-jazz: #f59e0b;
+      --c-pop: #ec4899;
+      --c-edm: #8b5cf6;
+      --c-hip: #10b981;
+      --c-blues: #3b82f6;
+      --c-soul: #f97316;
+      --c-metal: #6b7280;
+      --c-latina: #84cc16;
+      --c-clasica: #0ea5e9;
+      --c-folk: #a78bfa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #0f0f0f;
+      color: #f5f5f5;
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background: radial-gradient(ellipse at 20% 50%, #ec4899 0%, transparent 50%),
+                  radial-gradient(ellipse at 80% 20%, #8b5cf6 0%, transparent 50%),
+                  radial-gradient(ellipse at 60% 80%, #f59e0b 0%, transparent 50%),
+                  #0f0f0f;
+      text-align: center;
+      padding: 2rem;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4rem, 14vw, 12rem);
+      line-height: 0.9;
+      background: linear-gradient(135deg, #fff 0%, #ec4899 40%, #f59e0b 70%, #8b5cf6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: 0.02em;
+      animation: fadeUp 1s ease both;
+    }
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.4rem);
+      color: rgba(255,255,255,0.6);
+      margin-top: 1.5rem;
+      max-width: 560px;
+      font-weight: 300;
+      letter-spacing: 0.04em;
+      animation: fadeUp 1s 0.2s ease both;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 999px;
+      padding: 0.4rem 1.2rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 2rem;
+      animation: fadeUp 1s 0.4s ease both;
+    }
+    .scroll-hint {
+      position: absolute;
+      bottom: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: rgba(255,255,255,0.35);
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      animation: fadeUp 1s 0.6s ease both;
+    }
+    .scroll-line {
+      width: 1px;
+      height: 48px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    /* ── INTRO ARTICLE ── */
+    .intro {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 6rem 2rem 4rem;
+      animation: fadeUp 1s ease both;
+    }
+    .intro-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #ec4899;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .intro-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(255,255,255,0.1);
+    }
+    .intro h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      line-height: 1;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(135deg, #fff 60%, rgba(255,255,255,0.4));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .intro p {
+      color: rgba(255,255,255,0.65);
+      line-height: 1.85;
+      font-size: 1.05rem;
+      font-weight: 300;
+    }
+    .intro p + p { margin-top: 1.2rem; }
+
+    /* ── CATS SECTION ── */
+    .cats-section {
+      padding: 2rem 2rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .section-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+    .cats-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: center;
+      margin-bottom: 5rem;
+    }
+    .cat-pill {
+      padding: 0.5rem 1.2rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: 1.5px solid transparent;
+      background: rgba(255,255,255,0.06);
+      color: rgba(255,255,255,0.7);
+    }
+    .cat-pill:hover, .cat-pill.active {
+      background: var(--pill-color);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+    .cat-pill.active { font-weight: 700; }
+
+    /* ── CARDS GRID ── */
+    .cards-section {
+      padding: 0 2rem 8rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .cards-heading {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 3.5rem);
+      margin-bottom: 0.5rem;
+      background: linear-gradient(135deg, #fff 50%, rgba(255,255,255,0.3));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .cards-desc {
+      color: rgba(255,255,255,0.4);
+      font-size: 0.95rem;
+      margin-bottom: 3rem;
+    }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    /* individual card */
+    .genre-card {
+      border-radius: 20px;
+      padding: 2rem;
+      background: #161616;
+      border: 1px solid rgba(255,255,255,0.07);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.35s cubic-bezier(.2,.8,.4,1), box-shadow 0.35s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .genre-card::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      background: var(--card-color);
+      opacity: 0.12;
+      transition: opacity 0.35s, transform 0.35s;
+      filter: blur(30px);
+    }
+    .genre-card:hover { transform: translateY(-6px); box-shadow: 0 24px 60px rgba(0,0,0,0.5); }
+    .genre-card:hover::before { opacity: 0.28; transform: scale(1.3); }
+    .genre-card.hidden { display: none; }
+
+    .card-emoji {
+      font-size: 2.4rem;
+      line-height: 1;
+    }
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .card-tag {
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      background: var(--card-color);
+      color: #fff;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .card-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      line-height: 1;
+      color: #fff;
+    }
+    .card-origin {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.4);
+      letter-spacing: 0.06em;
+    }
+    .card-desc {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.7;
+      flex: 1;
+    }
+    .card-refs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.25rem;
+    }
+    .card-ref {
+      font-size: 0.72rem;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 6px;
+      padding: 0.2rem 0.6rem;
+      color: rgba(255,255,255,0.55);
+    }
+    .card-hit {
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding-top: 1rem;
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.35);
+      letter-spacing: 0.03em;
+    }
+    .card-hit span {
+      color: var(--card-color);
+      font-weight: 600;
+    }
+    .card-sub {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.3);
+    }
+    .card-sub b { color: rgba(255,255,255,0.5); font-weight: 500; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding: 3rem 2rem;
+      text-align: center;
+      color: rgba(255,255,255,0.25);
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes scrollPulse {
+      0%,100% { opacity: 0.3; transform: scaleY(1); }
+      50%      { opacity: 0.9; transform: scaleY(1.2); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width: 640px) {
+      .cards-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-badge">🎵 Guía musical completa</div>
+    <h1 class="hero-title">El<br>Universo<br>Musical</h1>
+    <p class="hero-sub">Desde el blues del siglo XIX hasta el trap digital. Todo lo que necesitas saber sobre los géneros que definen la humanidad.</p>
+    <div class="scroll-hint">
+      <div class="scroll-line"></div>
+      <span>Explorar</span>
+    </div>
+  </section>
+
+  <!-- INTRO ARTICLE -->
+  <article class="intro">
+    <div class="intro-label">Introducción</div>
+    <h2>¿Qué es un género musical?</h2>
+    <p>
+      La música es uno de los lenguajes universales de la humanidad. A lo largo de la historia, las culturas de todo el mundo han desarrollado sus propias tradiciones sonoras, que con el tiempo se cruzaron, evolucionaron y dieron origen a cientos de géneros distintos.
+    </p>
+    <p>
+      Hoy la industria suele agrupar la música en tres grandes categorías: <strong style="color:#ec4899">clásica o académica</strong>, <strong style="color:#f59e0b">popular</strong> y <strong style="color:#8b5cf6">tradicional o folclórica</strong>. Pero las fronteras entre ellas son cada vez más difusas, y los géneros más emocionantes suelen nacer justo en esos bordes borrosos.
+    </p>
+    <p>
+      A continuación encontrarás las tarjetas de los géneros más influyentes de la historia, con sus orígenes, referentes clave y los subgéneros que derivaron de cada uno.
+    </p>
+  </article>
+
+  <!-- CATEGORY PILLS -->
+  <div class="cats-section">
+    <div class="section-label">Filtrar por categoría</div>
+    <div class="cats-grid" id="pills">
+      <div class="cat-pill active" style="--pill-color:#fff;color:#fff;border-color:rgba(255,255,255,0.3)" data-filter="all">Todos</div>
+      <div class="cat-pill" style="--pill-color:#ef4444" data-filter="rock">🎸 Rock</div>
+      <div class="cat-pill" style="--pill-color:#f59e0b" data-filter="jazz">🎷 Jazz</div>
+      <div class="cat-pill" style="--pill-color:#ec4899" data-filter="pop">🎤 Pop</div>
+      <div class="cat-pill" style="--pill-color:#8b5cf6" data-filter="edm">🎧 Electrónica</div>
+      <div class="cat-pill" style="--pill-color:#10b981" data-filter="hip">🎤 Hip Hop</div>
+      <div class="cat-pill" style="--pill-color:#3b82f6" data-filter="blues">🎸 Blues</div>
+      <div class="cat-pill" style="--pill-color:#f97316" data-filter="soul">🎶 Soul / Funk</div>
+      <div class="cat-pill" style="--pill-color:#6b7280" data-filter="metal">🔥 Metal</div>
+      <div class="cat-pill" style="--pill-color:#84cc16" data-filter="latina">🌎 Latina</div>
+      <div class="cat-pill" style="--pill-color:#0ea5e9" data-filter="clasica">🎼 Clásica</div>
+      <div class="cat-pill" style="--pill-color:#a78bfa" data-filter="folk">🌍 Folclórica</div>
+    </div>
+  </div>
+
+  <!-- CARDS -->
+  <section class="cards-section">
+    <h2 class="cards-heading">Géneros Musicales</h2>
+    <p class="cards-desc">Haz clic en un género del menú arriba para filtrar las tarjetas.</p>
+
+    <div class="cards-grid" id="cardsGrid">
+
+      <!-- CLÁSICA -->
+      <div class="genre-card" style="--card-color:#0ea5e9" data-genre="clasica">
+        <div class="card-top">
+          <div class="card-emoji">🎼</div>
+          <div class="card-tag">Clásica</div>
+        </div>
+        <div class="card-title">Música Clásica</div>
+        <div class="card-origin">📍 Europa · 1450–1950</div>
+        <div class="card-desc">Composición escrita, orquesta sinfónica y complejidad técnica sin igual. La base sobre la que se construyó toda la teoría musical occidental.</div>
+        <div class="card-refs">
+          <div class="card-ref">Beethoven</div>
+          <div class="card-ref">Mozart</div>
+          <div class="card-ref">Bach</div>
+          <div class="card-ref">Vivaldi</div>
+        </div>
+        <div class="card-hit">🎵 <span>Sinfonía N°9</span> — Beethoven · <span>Las Cuatro Estaciones</span> — Vivaldi</div>
+        <div class="card-sub"><b>Hoy:</b> incluye música contemporánea y experimental</div>
+      </div>
+
+      <!-- ROCK -->
+      <div class="genre-card" style="--card-color:#ef4444" data-genre="rock">
+        <div class="card-top">
+          <div class="card-emoji">🎸</div>
+          <div class="card-tag">Rock</div>
+        </div>
+        <div class="card-title">Rock</div>
+        <div class="card-origin">📍 EE.UU. · Años 50</div>
+        <div class="card-desc">Nacido del blues, country y R&B, el rock encendió una revolución cultural con guitarras eléctricas y actitud rebelde que cambió el mundo para siempre.</div>
+        <div class="card-refs">
+          <div class="card-ref">The Beatles</div>
+          <div class="card-ref">Led Zeppelin</div>
+          <div class="card-ref">Queen</div>
+          <div class="card-ref">Rolling Stones</div>
+        </div>
+        <div class="card-hit">🎵 <span>Stairway to Heaven</span> · <span>Bohemian Rhapsody</span> · <span>Johnny B. Goode</span></div>
+        <div class="card-sub"><b>Subgéneros:</b> Hard rock · Punk · Grunge · Indie · Rock progresivo</div>
+      </div>
+
+      <!-- JAZZ -->
+      <div class="genre-card" style="--card-color:#f59e0b" data-genre="jazz">
+        <div class="card-top">
+          <div class="card-emoji">🎷</div>
+          <div class="card-tag">Jazz</div>
+        </div>
+        <div class="card-title">Jazz</div>
+        <div class="card-origin">📍 Nueva Orleans · Siglo XIX</div>
+        <div class="card-desc">El arte de la improvisación. El jazz nació en las comunidades afroamericanas del sur de EE.UU. y se convirtió en el primer género genuinamente estadounidense.</div>
+        <div class="card-refs">
+          <div class="card-ref">Louis Armstrong</div>
+          <div class="card-ref">Miles Davis</div>
+          <div class="card-ref">Ella Fitzgerald</div>
+        </div>
+        <div class="card-hit">🎵 <span>So What</span> — Miles Davis · <span>Take Five</span> — Dave Brubeck</div>
+        <div class="card-sub"><b>Subgéneros:</b> Swing · Bebop · Cool Jazz · Free Jazz · Jazz Fusión</div>
+      </div>
+
+      <!-- POP -->
+      <div class="genre-card" style="--card-color:#ec4899" data-genre="pop">
+        <div class="card-top">
+          <div class="card-emoji">🎤</div>
+          <div class="card-tag">Pop</div>
+        </div>
+        <div class="card-title">Pop</div>
+        <div class="card-origin">📍 Global · Desde los 50</div>
+        <div class="card-desc">Diseñado para llegar al mayor público posible. El pop es el idioma musical de masas: melodías pegadizas, producción pulida y letras universales.</div>
+        <div class="card-refs">
+          <div class="card-ref">Michael Jackson</div>
+          <div class="card-ref">Madonna</div>
+          <div class="card-ref">ABBA</div>
+        </div>
+        <div class="card-hit">🎵 <span>Thriller</span> — M. Jackson · <span>Like a Prayer</span> — Madonna</div>
+        <div class="card-sub"><b>Dato:</b> Thriller es el álbum más vendido de la historia (~70M copias)</div>
+      </div>
+
+      <!-- EDM -->
+      <div class="genre-card" style="--card-color:#8b5cf6" data-genre="edm">
+        <div class="card-top">
+          <div class="card-emoji">🎧</div>
+          <div class="card-tag">Electrónica</div>
+        </div>
+        <div class="card-title">EDM</div>
+        <div class="card-origin">📍 Europa / EE.UU. · 70s–90s</div>
+        <div class="card-desc">Sintetizadores, samplers y DJs que convirtieron la tecnología en instrumento. La electrónica transformó los clubes nocturnos en templos modernos.</div>
+        <div class="card-refs">
+          <div class="card-ref">Daft Punk</div>
+          <div class="card-ref">Calvin Harris</div>
+          <div class="card-ref">Avicii</div>
+        </div>
+        <div class="card-hit">🎵 <span>One More Time</span> — Daft Punk · <span>Wake Me Up</span> — Avicii</div>
+        <div class="card-sub"><b>Subgéneros:</b> House · Techno · Dubstep · Trance · Ambient</div>
+      </div>
+
+      <!-- HIP HOP -->
+      <div class="genre-card" style="--card-color:#10b981" data-genre="hip">
+        <div class="card-top">
+          <div class="card-emoji">🎤</div>
+          <div class="card-tag">Hip Hop</div>
+        </div>
+        <div class="card-title">Hip Hop</div>
+        <div class="card-origin">📍 Nueva York · Años 70</div>
+        <div class="card-desc">Una cultura completa: rap, DJ, breakdance y graffiti. Nació en el Bronx como voz de comunidades marginadas y hoy es el género más escuchado del planeta.</div>
+        <div class="card-refs">
+          <div class="card-ref">Tupac</div>
+          <div class="card-ref">Notorious B.I.G.</div>
+          <div class="card-ref">Eminem</div>
+        </div>
+        <div class="card-hit">🎵 <span>Lose Yourself</span> — Eminem · <span>Juicy</span> — Biggie</div>
+        <div class="card-sub"><b>Subgéneros:</b> Trap · Drill · Lo-fi Hip Hop · Phonk</div>
+      </div>
+
+      <!-- BLUES -->
+      <div class="genre-card" style="--card-color:#3b82f6" data-genre="blues">
+        <div class="card-top">
+          <div class="card-emoji">🎸</div>
+          <div class="card-tag">Blues</div>
+        </div>
+        <div class="card-title">Blues</div>
+        <div class="card-origin">📍 Sur de EE.UU. · Siglo XIX</div>
+        <div class="card-desc">El corazón de la música moderna. Con su estructura de 12 compases y profundidad emocional, el blues es la raíz del rock, el jazz y el soul.</div>
+        <div class="card-refs">
+          <div class="card-ref">B.B. King</div>
+          <div class="card-ref">Robert Johnson</div>
+          <div class="card-ref">Muddy Waters</div>
+        </div>
+        <div class="card-hit">🎵 <span>The Thrill Is Gone</span> — B.B. King</div>
+        <div class="card-sub"><b>Legado:</b> Base directa del rock, jazz y soul</div>
+      </div>
+
+      <!-- SOUL / FUNK -->
+      <div class="genre-card" style="--card-color:#f97316" data-genre="soul">
+        <div class="card-top">
+          <div class="card-emoji">🎶</div>
+          <div class="card-tag">Soul / Funk</div>
+        </div>
+        <div class="card-title">Soul & Funk</div>
+        <div class="card-origin">📍 EE.UU. · Años 60</div>
+        <div class="card-desc">Groove, ritmo y una energía que hace imposible quedarse quieto. El soul lleva la emoción del gospel al pop, y el funk lleva esa emoción al baile.</div>
+        <div class="card-refs">
+          <div class="card-ref">James Brown</div>
+          <div class="card-ref">Stevie Wonder</div>
+          <div class="card-ref">Aretha Franklin</div>
+        </div>
+        <div class="card-hit">🎵 <span>Superstition</span> — Stevie Wonder · <span>Get Up</span> — James Brown</div>
+        <div class="card-sub"><b>Influencia:</b> Pop, R&B, Hip Hop moderno</div>
+      </div>
+
+      <!-- METAL -->
+      <div class="genre-card" style="--card-color:#9ca3af" data-genre="metal">
+        <div class="card-top">
+          <div class="card-emoji">🔥</div>
+          <div class="card-tag">Metal</div>
+        </div>
+        <div class="card-title">Metal</div>
+        <div class="card-origin">📍 Reino Unido · Años 70</div>
+        <div class="card-desc">Derivado del hard rock, el metal llevó el sonido al extremo: distorsión máxima, riffs poderosos y una comunidad de fans increíblemente fiel y apasionada.</div>
+        <div class="card-refs">
+          <div class="card-ref">Black Sabbath</div>
+          <div class="card-ref">Metallica</div>
+          <div class="card-ref">Iron Maiden</div>
+        </div>
+        <div class="card-hit">🎵 <span>Master of Puppets</span> — Metallica · <span>Iron Man</span> — Black Sabbath</div>
+        <div class="card-sub"><b>Subgéneros:</b> Heavy · Thrash · Death · Black · Doom · Nu-Metal</div>
+      </div>
+
+      <!-- MÚSICA LATINA -->
+      <div class="genre-card" style="--card-color:#84cc16" data-genre="latina">
+        <div class="card-top">
+          <div class="card-emoji">🌎</div>
+          <div class="card-tag">Latina</div>
+        </div>
+        <div class="card-title">Música Latina</div>
+        <div class="card-origin">📍 América Latina · Siglos XIX–XXI</div>
+        <div class="card-desc">Un universo de ritmos: reggaetón, salsa, cumbia, tango, merengue, bachata... La música latina es hoy una de las fuerzas más globales de la industria.</div>
+        <div class="card-refs">
+          <div class="card-ref">Celia Cruz</div>
+          <div class="card-ref">Bad Bunny</div>
+          <div class="card-ref">Daddy Yankee</div>
+        </div>
+        <div class="card-hit">🎵 <span>Gasolina</span> — Daddy Yankee · <span>La Vida Es Un Carnaval</span> — Celia Cruz</div>
+        <div class="card-sub"><b>Estilos:</b> Reggaetón · Salsa · Cumbia · Tango · Merengue</div>
+      </div>
+
+      <!-- FOLCLÓRICA -->
+      <div class="genre-card" style="--card-color:#a78bfa" data-genre="folk">
+        <div class="card-top">
+          <div class="card-emoji">🌍</div>
+          <div class="card-tag">Folclórica</div>
+        </div>
+        <div class="card-title">Música Folclórica</div>
+        <div class="card-origin">📍 Mundial · Tradición oral</div>
+        <div class="card-desc">La memoria viva de los pueblos. Transmitida de generación en generación, la música folclórica preserva la identidad cultural de cada nación y región del mundo.</div>
+        <div class="card-refs">
+          <div class="card-ref">Flamenco (España)</div>
+          <div class="card-ref">Cueca (Chile)</div>
+          <div class="card-ref">Samba (Brasil)</div>
+        </div>
+        <div class="card-hit">🎵 Tradición oral — cada canción es un patrimonio</div>
+        <div class="card-sub"><b>Característica:</b> Identidad y pertenencia cultural</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>El Universo Musical &nbsp;·&nbsp; Una guía de géneros para todos los oídos</p>
+    <p style="margin-top:0.5rem">La música no tiene fronteras — ni este blog tampoco 🎵</p>
+  </footer>
+
+  <script>
+    // Filter pills
+    const pills = document.querySelectorAll('.cat-pill');
+    const cards = document.querySelectorAll('.genre-card');
+
+    pills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        pills.forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+
+        const filter = pill.dataset.filter;
+        cards.forEach(card => {
+          if (filter === 'all' || card.dataset.genre === filter) {
+            card.classList.remove('hidden');
+            card.style.animation = 'fadeUp 0.4s ease both';
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Scroll-triggered card reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          entry.target.style.animationDelay = `${i * 0.07}s`;
+          entry.target.style.animation = 'fadeUp 0.6s ease both';
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    cards.forEach(card => observer.observe(card));
+  </script>
+</body>
+</html>
